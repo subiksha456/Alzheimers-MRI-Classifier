@@ -1,0 +1,494 @@
+{
+  "selected_best_model_by_val_f1_macro": "Custom CNN",
+  "best_val_f1_macro": 0.5631,
+  "validation_metrics": {
+    "Custom CNN": {
+      "model": "Custom CNN",
+      "split": "Validation",
+      "checkpoint_path": "/content/alzheimers_outputs/custom_cnn_best.keras",
+      "accuracy": 0.5862068965517241,
+      "precision_macro": 0.5829774489076814,
+      "precision_weighted": 0.6556857670530484,
+      "recall_macro": 0.6897149122807018,
+      "recall_weighted": 0.5862068965517241,
+      "f1_macro": 0.5630631868131868,
+      "f1_weighted": 0.5616649298976885,
+      "roc_auc_ovr_macro": 0.8286638807851076,
+      "roc_auc_ovr_weighted": 0.7872035418942113,
+      "inference_total_sec": 3.090416774000005,
+      "inference_ms_per_image": 26.641523913793147,
+      "confusion_matrix": [
+        [
+          34,
+          1,
+          9,
+          4
+        ],
+        [
+          8,
+          8,
+          20,
+          2
+        ],
+        [
+          1,
+          3,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "classification_report": {
+        "NonDemented": {
+          "precision": 0.7906976744186046,
+          "recall": 0.7083333333333334,
+          "f1-score": 0.7472527472527473,
+          "support": 48.0
+        },
+        "VeryMildDemented": {
+          "precision": 0.6666666666666666,
+          "recall": 0.21052631578947367,
+          "f1-score": 0.32,
+          "support": 38.0
+        },
+        "MildDemented": {
+          "precision": 0.42,
+          "recall": 0.84,
+          "f1-score": 0.56,
+          "support": 25.0
+        },
+        "ModerateDemented": {
+          "precision": 0.45454545454545453,
+          "recall": 1.0,
+          "f1-score": 0.625,
+          "support": 5.0
+        },
+        "accuracy": 0.5862068965517241,
+        "macro avg": {
+          "precision": 0.5829774489076814,
+          "recall": 0.6897149122807018,
+          "f1-score": 0.5630631868131868,
+          "support": 116.0
+        },
+        "weighted avg": {
+          "precision": 0.6556857670530484,
+          "recall": 0.5862068965517241,
+          "f1-score": 0.5616649298976885,
+          "support": 116.0
+        }
+      }
+    },
+    "ResNet50": {
+      "model": "ResNet50",
+      "split": "Validation",
+      "checkpoint_path": "/content/alzheimers_outputs/resnet50_best.keras",
+      "accuracy": 0.5603448275862069,
+      "precision_macro": 0.629866026289181,
+      "precision_weighted": 0.5714061573864232,
+      "recall_macro": 0.48907894736842106,
+      "recall_weighted": 0.5603448275862069,
+      "f1_macro": 0.5267305996472663,
+      "f1_weighted": 0.5596055312290944,
+      "roc_auc_ovr_macro": 0.8148380550518708,
+      "roc_auc_ovr_weighted": 0.7829721536618087,
+      "inference_total_sec": 8.60314135200042,
+      "inference_ms_per_image": 74.16501165517604,
+      "confusion_matrix": [
+        [
+          36,
+          9,
+          3,
+          0
+        ],
+        [
+          7,
+          20,
+          11,
+          0
+        ],
+        [
+          5,
+          13,
+          7,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      "classification_report": {
+        "NonDemented": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1-score": 0.75,
+          "support": 48.0
+        },
+        "VeryMildDemented": {
+          "precision": 0.46511627906976744,
+          "recall": 0.5263157894736842,
+          "f1-score": 0.49382716049382713,
+          "support": 38.0
+        },
+        "MildDemented": {
+          "precision": 0.30434782608695654,
+          "recall": 0.28,
+          "f1-score": 0.2916666666666667,
+          "support": 25.0
+        },
+        "ModerateDemented": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1-score": 0.5714285714285714,
+          "support": 5.0
+        },
+        "accuracy": 0.5603448275862069,
+        "macro avg": {
+          "precision": 0.629866026289181,
+          "recall": 0.48907894736842106,
+          "f1-score": 0.5267305996472663,
+          "support": 116.0
+        },
+        "weighted avg": {
+          "precision": 0.5714061573864232,
+          "recall": 0.5603448275862069,
+          "f1-score": 0.5596055312290944,
+          "support": 116.0
+        }
+      }
+    },
+    "EfficientNetB0": {
+      "model": "EfficientNetB0",
+      "split": "Validation",
+      "checkpoint_path": "/content/alzheimers_outputs/efficientnetb0_best.keras",
+      "accuracy": 0.4827586206896552,
+      "precision_macro": 0.47530303030303034,
+      "precision_weighted": 0.4527168234064786,
+      "recall_macro": 0.4257565789473684,
+      "recall_weighted": 0.4827586206896552,
+      "f1_macro": 0.43271929824561406,
+      "f1_weighted": 0.45237447065940717,
+      "roc_auc_ovr_macro": 0.7759418907348474,
+      "roc_auc_ovr_weighted": 0.7344012592491294,
+      "inference_total_sec": 12.631849960000181,
+      "inference_ms_per_image": 108.89525827586363,
+      "confusion_matrix": [
+        [
+          39,
+          4,
+          4,
+          1
+        ],
+        [
+          16,
+          8,
+          14,
+          0
+        ],
+        [
+          11,
+          7,
+          7,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          2
+        ]
+      ],
+      "classification_report": {
+        "NonDemented": {
+          "precision": 0.5909090909090909,
+          "recall": 0.8125,
+          "f1-score": 0.6842105263157895,
+          "support": 48.0
+        },
+        "VeryMildDemented": {
+          "precision": 0.36363636363636365,
+          "recall": 0.21052631578947367,
+          "f1-score": 0.26666666666666666,
+          "support": 38.0
+        },
+        "MildDemented": {
+          "precision": 0.28,
+          "recall": 0.28,
+          "f1-score": 0.28,
+          "support": 25.0
+        },
+        "ModerateDemented": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1-score": 0.5,
+          "support": 5.0
+        },
+        "accuracy": 0.4827586206896552,
+        "macro avg": {
+          "precision": 0.47530303030303034,
+          "recall": 0.4257565789473684,
+          "f1-score": 0.43271929824561406,
+          "support": 116.0
+        },
+        "weighted avg": {
+          "precision": 0.4527168234064786,
+          "recall": 0.4827586206896552,
+          "f1-score": 0.45237447065940717,
+          "support": 116.0
+        }
+      }
+    }
+  },
+  "test_metrics": {
+    "Custom CNN": {
+      "model": "Custom CNN",
+      "split": "Test",
+      "checkpoint_path": "/content/alzheimers_outputs/custom_cnn_best.keras",
+      "accuracy": 0.5344827586206896,
+      "precision_macro": 0.5709750566893425,
+      "precision_weighted": 0.5597622957228868,
+      "recall_macro": 0.5438172043010753,
+      "recall_weighted": 0.5344827586206896,
+      "f1_macro": 0.5048650251685224,
+      "f1_weighted": 0.5149193401773938,
+      "roc_auc_ovr_macro": 0.824592023189204,
+      "roc_auc_ovr_weighted": 0.7791492075757506,
+      "inference_total_sec": 2.323801499000183,
+      "inference_ms_per_image": 20.032771543105024,
+      "confusion_matrix": [
+        [
+          42,
+          7,
+          13,
+          0
+        ],
+        [
+          10,
+          2,
+          19,
+          0
+        ],
+        [
+          2,
+          1,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "classification_report": {
+        "NonDemented": {
+          "precision": 0.7777777777777778,
+          "recall": 0.6774193548387096,
+          "f1-score": 0.7241379310344828,
+          "support": 62.0
+        },
+        "VeryMildDemented": {
+          "precision": 0.2,
+          "recall": 0.06451612903225806,
+          "f1-score": 0.0975609756097561,
+          "support": 31.0
+        },
+        "MildDemented": {
+          "precision": 0.30612244897959184,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.44776119402985076,
+          "support": 18.0
+        },
+        "ModerateDemented": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5.0
+        },
+        "accuracy": 0.5344827586206896,
+        "macro avg": {
+          "precision": 0.5709750566893425,
+          "recall": 0.5438172043010753,
+          "f1-score": 0.5048650251685224,
+          "support": 116.0
+        },
+        "weighted avg": {
+          "precision": 0.5597622957228868,
+          "recall": 0.5344827586206896,
+          "f1-score": 0.5149193401773938,
+          "support": 116.0
+        }
+      }
+    },
+    "ResNet50": {
+      "model": "ResNet50",
+      "split": "Test",
+      "checkpoint_path": "/content/alzheimers_outputs/resnet50_best.keras",
+      "accuracy": 0.5517241379310345,
+      "precision_macro": 0.6166971916971917,
+      "precision_weighted": 0.6041514041514041,
+      "recall_macro": 0.4411290322580645,
+      "recall_weighted": 0.5517241379310345,
+      "f1_macro": 0.4575496342737722,
+      "f1_weighted": 0.5620653623031744,
+      "roc_auc_ovr_macro": 0.8124804939897106,
+      "roc_auc_ovr_weighted": 0.777128130945865,
+      "inference_total_sec": 8.618053503999363,
+      "inference_ms_per_image": 74.29356468964967,
+      "confusion_matrix": [
+        [
+          42,
+          16,
+          4,
+          0
+        ],
+        [
+          10,
+          12,
+          9,
+          0
+        ],
+        [
+          2,
+          7,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          1
+        ]
+      ],
+      "classification_report": {
+        "NonDemented": {
+          "precision": 0.7777777777777778,
+          "recall": 0.6774193548387096,
+          "f1-score": 0.7241379310344828,
+          "support": 62.0
+        },
+        "VeryMildDemented": {
+          "precision": 0.34285714285714286,
+          "recall": 0.3870967741935484,
+          "f1-score": 0.36363636363636365,
+          "support": 31.0
+        },
+        "MildDemented": {
+          "precision": 0.34615384615384615,
+          "recall": 0.5,
+          "f1-score": 0.4090909090909091,
+          "support": 18.0
+        },
+        "ModerateDemented": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1-score": 0.3333333333333333,
+          "support": 5.0
+        },
+        "accuracy": 0.5517241379310345,
+        "macro avg": {
+          "precision": 0.6166971916971917,
+          "recall": 0.4411290322580645,
+          "f1-score": 0.4575496342737722,
+          "support": 116.0
+        },
+        "weighted avg": {
+          "precision": 0.6041514041514041,
+          "recall": 0.5517241379310345,
+          "f1-score": 0.5620653623031744,
+          "support": 116.0
+        }
+      }
+    },
+    "EfficientNetB0": {
+      "model": "EfficientNetB0",
+      "split": "Test",
+      "checkpoint_path": "/content/alzheimers_outputs/efficientnetb0_best.keras",
+      "accuracy": 0.6637931034482759,
+      "precision_macro": 0.6909411011523687,
+      "precision_weighted": 0.6503819153163495,
+      "recall_macro": 0.6774193548387097,
+      "recall_weighted": 0.6637931034482759,
+      "f1_macro": 0.6799368704780819,
+      "f1_weighted": 0.6516086899095493,
+      "roc_auc_ovr_macro": 0.830622840534063,
+      "roc_auc_ovr_weighted": 0.7828022013403063,
+      "inference_total_sec": 12.695949385999484,
+      "inference_ms_per_image": 109.44783953447832,
+      "confusion_matrix": [
+        [
+          51,
+          4,
+          7,
+          0
+        ],
+        [
+          17,
+          12,
+          2,
+          0
+        ],
+        [
+          3,
+          6,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "classification_report": {
+        "NonDemented": {
+          "precision": 0.7183098591549296,
+          "recall": 0.8225806451612904,
+          "f1-score": 0.7669172932330827,
+          "support": 62.0
+        },
+        "VeryMildDemented": {
+          "precision": 0.5454545454545454,
+          "recall": 0.3870967741935484,
+          "f1-score": 0.4528301886792453,
+          "support": 31.0
+        },
+        "MildDemented": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 18.0
+        },
+        "ModerateDemented": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 0.6637931034482759,
+        "macro avg": {
+          "precision": 0.6909411011523687,
+          "recall": 0.6774193548387097,
+          "f1-score": 0.6799368704780819,
+          "support": 116.0
+        },
+        "weighted avg": {
+          "precision": 0.6503819153163495,
+          "recall": 0.6637931034482759,
+          "f1-score": 0.6516086899095493,
+          "support": 116.0
+        }
+      }
+    }
+  }
+}

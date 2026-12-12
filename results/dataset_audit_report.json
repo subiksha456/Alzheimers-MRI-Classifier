@@ -1,0 +1,136 @@
+{
+  "recalculated_raw_counts": {
+    "OriginalDataset": {
+      "NonDemented": 3200,
+      "VeryMildDemented": 2240,
+      "MildDemented": 896,
+      "ModerateDemented": 64
+    },
+    "AugmentedAlzheimerDataset": {
+      "NonDemented": 9600,
+      "VeryMildDemented": 8960,
+      "MildDemented": 8960,
+      "ModerateDemented": 6464
+    },
+    "Combined_Total": {
+      "NonDemented": 12800,
+      "VeryMildDemented": 11200,
+      "MildDemented": 9856,
+      "ModerateDemented": 6528
+    },
+    "Original_Share_%": {
+      "NonDemented": 50.0,
+      "VeryMildDemented": 35.0,
+      "MildDemented": 14.0,
+      "ModerateDemented": 1.0
+    }
+  },
+  "total_raw_files": 40384,
+  "corrupted_files_count": 0,
+  "corrupted_files_sample": [],
+  "resolutions_by_split": {
+    "AugmentedAlzheimerDataset": {
+      "176x208": 0,
+      "180x180": 6400,
+      "200x190": 27584
+    },
+    "OriginalDataset": {
+      "176x208": 6400,
+      "180x180": 0,
+      "200x190": 0
+    }
+  },
+  "modes_by_split": {
+    "AugmentedAlzheimerDataset": {
+      "L": 0,
+      "RGB": 33984
+    },
+    "OriginalDataset": {
+      "L": 6400,
+      "RGB": 0
+    }
+  },
+  "exact_duplicate_report": {
+    "file_sha256": {
+      "total_images": 40384,
+      "unique_hashes": 39922,
+      "extra_duplicate_copies": 462,
+      "original_extra_duplicates": 0,
+      "augmented_extra_duplicates": 462,
+      "cross_split_exact_matches": 0,
+      "cross_class_conflict_hashes": 0
+    },
+    "pixel_sha256": {
+      "total_images": 40384,
+      "unique_hashes": 39922,
+      "extra_duplicate_copies": 462,
+      "original_extra_duplicates": 0,
+      "augmented_extra_duplicates": 462,
+      "cross_split_exact_matches": 0,
+      "cross_class_conflict_hashes": 0
+    }
+  },
+  "phash_similarity_report": {
+    "near_dup_threshold_bits": 6,
+    "original_unique_images": 6400,
+    "original_near_dup_pairs": 64707,
+    "original_cross_class_near_dup_pairs": 33079,
+    "augmented_unique_images": 33522,
+    "aug_to_orig_min_dist_median": 6.0,
+    "aug_to_orig_matches_within_threshold": 20457,
+    "aug_to_orig_unambiguous_single_parent": 1204,
+    "aug_unambiguous_coverage_pct": 3.59
+  },
+  "deduplicated_counts": {
+    "AugmentedAlzheimerDataset": {
+      "MildDemented": 8846,
+      "ModerateDemented": 6149,
+      "NonDemented": 9584,
+      "VeryMildDemented": 8943
+    },
+    "OriginalDataset": {
+      "MildDemented": 896,
+      "ModerateDemented": 64,
+      "NonDemented": 3200,
+      "VeryMildDemented": 2240
+    }
+  },
+  "split_policy": {
+    "policy": "EXCLUDED AugmentedAlzheimerDataset: 3.59% linkage coverage is below 95.0%.",
+    "grouping_limitation": "pHash grouping identifies approximate visual similarity, not patient identity. Patient-independent evaluation is not claimed.",
+    "patient_independent_claimed": false,
+    "original_only_splits": true,
+    "n_original_groups": 163,
+    "split_counts": {
+      "Train": {
+        "NonDemented": 3090,
+        "VeryMildDemented": 2171,
+        "MildDemented": 853,
+        "ModerateDemented": 54,
+        "Total": 6168
+      },
+      "Validation": {
+        "NonDemented": 48,
+        "VeryMildDemented": 38,
+        "MildDemented": 25,
+        "ModerateDemented": 5,
+        "Total": 116
+      },
+      "Test": {
+        "NonDemented": 62,
+        "VeryMildDemented": 31,
+        "MildDemented": 18,
+        "ModerateDemented": 5,
+        "Total": 116
+      },
+      "Total": {
+        "NonDemented": 3200,
+        "VeryMildDemented": 2240,
+        "MildDemented": 896,
+        "ModerateDemented": 64,
+        "Total": 6400
+      }
+    },
+    "split_search_score": 0.8875886188367739
+  }
+}
