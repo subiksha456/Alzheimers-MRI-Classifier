@@ -50,11 +50,46 @@ class MRIModelService:
             self.model = None
             return False
 
+    def _build_insufficient_response(
+        self,
+        preprocessed: PreprocessedMRI,
+        filename: str,
+        reason: str,
+    ) -> dict[str, Any]:
+        """Return an explicit insufficient-data response without guessing a stage."""
+        return {
+            "status": "insufficient_data",
+            "is_valid_mri": False,
+            "predicted_class": "InsufficientData",
+            "display_label": "None / Insufficient Data",
+            "confidence": None,
+            "probabilities": None,
+            "reason": reason,
+            "class_order": CLASS_NAMES,
+            "model_name": MODEL_NAME,
+            "image_info": {
+                "filename": filename,
+                "original_width": preprocessed.original_width,
+                "original_height": preprocessed.original_height,
+                "original_mode": preprocessed.original_mode,
+                "preprocessed_size": [IMG_SIZE[0], IMG_SIZE[1], 3],
+            },
+            "disclaimer": DISCLAIMER,
+        }
+
     def predict(self, preprocessed: PreprocessedMRI, filename: str) -> dict[str, Any]:
         """Run 4-class inference on a preprocessed MRI tensor."""
         if not self.is_loaded:
             reason = self.load_error or "Model has not been loaded."
             raise ModelNotReadyError(reason)
+
+        if not preprocessed.is_plausible_mri:
+            return self._build_insufficient_response(
+                preprocessed=preprocessed,
+                filename=filename,
+                reason=preprocessed.insufficiency_reason
+                or "The uploaded image does not appear to be a valid 2D brain MRI scan.",
+            )
 
         raw_probs = self.model.predict(preprocessed.batch_tensor, verbose=0)[0]
         probs = np.asarray(raw_probs, dtype=np.float64)
@@ -73,12 +108,21 @@ class MRIModelService:
         predicted_class = CLASS_NAMES[pred_idx]
         confidence = float(probs[pred_idx])
 
+        if confidence < 0.28:
+            return self._build_insufficient_response(
+                preprocessed=preprocessed,
+                filename=filename,
+                reason="Insufficient diagnostic signal: model probabilities are near-uniform across all stages.",
+            )
+
         prob_dict = {
             cls_name: round(float(probs[idx]), 6)
             for idx, cls_name in enumerate(CLASS_NAMES)
         }
 
         return {
+            "status": "ok",
+            "is_valid_mri": True,
             "predicted_class": predicted_class,
             "confidence": round(confidence, 6),
             "probabilities": prob_dict,

@@ -28,6 +28,71 @@ class PreprocessedMRI:
     original_width: int
     original_height: int
     original_mode: str
+    is_plausible_mri: bool = True
+    insufficiency_reason: str | None = None
+
+
+def assess_mri_plausibility(rgb_array: np.ndarray) -> tuple[bool, str | None]:
+    """Check whether a resized RGB [0, 255] image resembles a 2D brain MRI slice.
+
+    The EfficientNetB0 model is a closed-set 4-class classifier trained solely on
+    grayscale 2D brain MRI slices. Without an out-of-distribution check, unrelated
+    images (color photos, UI screenshots, blank canvases, or bright documents)
+    would receive misleading dementia-stage probabilities.
+
+    Color checks tolerate mild uniform display/night-light tints common in
+    screenshots of grayscale MRI scans while rejecting true multi-color images.
+    """
+    arr = np.asarray(rgb_array, dtype=np.float32)
+    if arr.ndim != 3 or arr.shape[2] != 3:
+        return False, "Unsupported image channel structure for 2D brain MRI analysis."
+
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    channel_spread = np.max(arr, axis=-1) - np.min(arr, axis=-1)
+    max_chroma_std = max(float(np.std(r - g)), float(np.std(r - b)), float(np.std(g - b)))
+    colorful_ratio = float(np.mean(channel_spread > 35.0))
+    p95_spread = float(np.percentile(channel_spread, 95))
+    if max_chroma_std > 16.0 or colorful_ratio > 0.04 or p95_spread > 45.0:
+        return (
+            False,
+            "The uploaded image contains color content inconsistent with a grayscale brain MRI scan.",
+        )
+
+    gray = np.mean(arr, axis=-1)
+    gray_std = float(np.std(gray))
+    dynamic_range = float(np.percentile(gray, 98) - np.percentile(gray, 2))
+    if gray_std < 18.0 or dynamic_range < 50.0:
+        return (
+            False,
+            "The uploaded image lacks sufficient anatomical contrast for brain MRI analysis.",
+        )
+
+    bright_ratio = float(np.mean(gray > 235.0))
+    if bright_ratio > 0.40:
+        return (
+            False,
+            "The uploaded image has a predominantly bright/white background inconsistent with a brain MRI slice.",
+        )
+
+    dark_ratio = float(np.mean(gray < 50.0))
+    p15_dark = float(np.percentile(gray, 15))
+    h, w = gray.shape
+    center = gray[h // 4 : (3 * h) // 4, w // 4 : (3 * w) // 4]
+    center_mean = float(np.mean(center))
+    center_std = float(np.std(center))
+
+    if (
+        dark_ratio < 0.15
+        or p15_dark >= 55.0
+        or center_mean <= p15_dark + 30.0
+        or center_std < 20.0
+    ):
+        return (
+            False,
+            "The uploaded image does not exhibit standard 2D brain MRI framing and central tissue structure.",
+        )
+
+    return True, None
 
 
 def apply_efficientnet_preprocess(batch_array: np.ndarray) -> np.ndarray:
@@ -124,6 +189,8 @@ def validate_and_preprocess_image(
             status_code=400,
         ) from exc
 
+    is_plausible_mri, insufficiency_reason = assess_mri_plausibility(img_array)
+
     batch = np.expand_dims(img_array, axis=0)
     preprocessed_batch = apply_efficientnet_preprocess(batch)
 
@@ -132,4 +199,6 @@ def validate_and_preprocess_image(
         original_width=original_width,
         original_height=original_height,
         original_mode=original_mode,
+        is_plausible_mri=is_plausible_mri,
+        insufficiency_reason=insufficiency_reason,
     )

@@ -67,3 +67,9 @@ def get_cors_origins() -> list[str]:
     if raw.strip():
         return [origin.strip() for origin in raw.split(",") if origin.strip()]
     return DEFAULT_CORS_ORIGINS
+
+
+def get_cors_origin_regex() -> str | None:
+    """Return optional CORS origin regex from CORS_ORIGIN_REGEX env var."""
+    raw = os.getenv("CORS_ORIGIN_REGEX", "").strip()
+    return raw or None

@@ -86,3 +86,71 @@ def test_predict_returns_503_when_model_unloaded_without_fake_predictions(monkey
 
     assert exc_info.value.status_code == 503
     assert "TensorFlow unavailable" in exc_info.value.detail
+
+
+def test_unrelated_images_flagged_as_insufficient_data(monkeypatch) -> None:
+    class _DummyModel:
+        def predict(self, batch, verbose=0):  # noqa: ARG002
+            raise AssertionError("Model should not run on non-MRI images")
+
+    monkeypatch.setattr(model_service, "model", _DummyModel())
+    monkeypatch.setattr(model_service, "load_error", None)
+
+    # 1. Colorful photo (e.g., yellow flower on blue sky)
+    color_arr = np.zeros((208, 176, 3), dtype=np.uint8)
+    color_arr[:, :, 2] = 220
+    color_arr[40:160, 40:140] = [245, 210, 20]
+    buf = BytesIO()
+    Image.fromarray(color_arr, mode="RGB").save(buf, format="PNG")
+    prep_color = validate_and_preprocess_image(buf.getvalue(), filename="flower.png", content_type="image/png")
+    assert prep_color.is_plausible_mri is False
+
+    res_color = model_service.predict(prep_color, filename="flower.png")
+    assert res_color["status"] == "insufficient_data"
+    assert res_color["is_valid_mri"] is False
+    assert res_color["predicted_class"] == "InsufficientData"
+    assert res_color["display_label"] == "None / Insufficient Data"
+    assert res_color["probabilities"] is None
+
+    # 2. Uniform / blank grayscale image
+    prep_blank = validate_and_preprocess_image(_make_png_bytes(mode="L"), filename="blank.png", content_type="image/png")
+    assert prep_blank.is_plausible_mri is False
+
+
+def test_mri_like_slice_passes_plausibility() -> None:
+    y, x = np.ogrid[:208, :176]
+    brain = ((x - 88) / 55) ** 2 + ((y - 104) / 75) ** 2 <= 1
+    ventricles = ((x - 88) / 14) ** 2 + ((y - 104) / 22) ** 2 <= 1
+    arr = np.zeros((208, 176), dtype=np.uint8)
+    arr[brain] = 165
+    arr[ventricles] = 35
+    buf = BytesIO()
+    Image.fromarray(arr, mode="L").save(buf, format="PNG")
+
+    prep = validate_and_preprocess_image(buf.getvalue(), filename="brain_slice.png", content_type="image/png")
+    assert prep.is_plausible_mri is True
+    assert prep.insufficiency_reason is None
+
+
+def test_tinted_mri_screenshot_passes_plausibility() -> None:
+    y, x = np.ogrid[:208, :176]
+    brain = ((x - 88) / 55) ** 2 + ((y - 104) / 75) ** 2 <= 1
+    ventricles = ((x - 88) / 14) ** 2 + ((y - 104) / 22) ** 2 <= 1
+    gray = np.zeros((208, 176), dtype=np.uint8)
+    gray[brain] = 165
+    gray[ventricles] = 35
+    # Simulate a slight cool display tint common in OS screenshots
+    rgb = np.stack(
+        [
+            np.clip(gray.astype(np.int16), 0, 255),
+            np.clip(gray.astype(np.int16) + 14, 0, 255),
+            np.clip(gray.astype(np.int16) + 15, 0, 255),
+        ],
+        axis=-1,
+    ).astype(np.uint8)
+    buf = BytesIO()
+    Image.fromarray(rgb, mode="RGB").save(buf, format="PNG")
+
+    prep = validate_and_preprocess_image(buf.getvalue(), filename="mri_screenshot.png", content_type="image/png")
+    assert prep.is_plausible_mri is True
+    assert prep.insufficiency_reason is None

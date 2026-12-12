@@ -16,6 +16,7 @@ from .config import (
     IMG_SIZE,
     MODEL_NAME,
     RESULTS_DIR,
+    get_cors_origin_regex,
     get_cors_origins,
 )
 from .model_service import ModelNotReadyError, MRIModelService
@@ -51,10 +52,22 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
+    allow_origin_regex=get_cors_origin_regex(),
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+def root_info() -> dict[str, Any]:
+    """Return basic service status and endpoint pointers."""
+    return {
+        "service": "Alzheimer's MRI Stage Classification API",
+        "status": "ok" if model_service.is_loaded else "degraded",
+        "health": "/health",
+        "docs": "/docs",
+    }
 
 
 @app.get("/health")
