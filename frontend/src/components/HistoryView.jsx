@@ -87,7 +87,7 @@ export default function HistoryView({
                           <ScanSearch className="h-6 w-6" />
                         </div>
                       )}
-                      <span className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-[11px] font-bold text-slate-600 shadow-xs">
+                      <span className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-[11px] font-bold text-slate-600 shadow-sm">
                         #{history.length - idx}
                       </span>
                     </div>

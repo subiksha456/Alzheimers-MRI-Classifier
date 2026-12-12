@@ -40,7 +40,7 @@ export default function TopNav({
           onClick={() => handleSelect("overview")}
           className="flex shrink-0 items-center gap-2.5 text-left transition hover:opacity-90"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-xs">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-sm">
             <Brain className="h-5 w-5" />
           </div>
           <div>

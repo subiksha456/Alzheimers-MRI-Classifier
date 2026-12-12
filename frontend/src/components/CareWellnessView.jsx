@@ -69,7 +69,7 @@ export default function CareWellnessView({
                   onClick={() => onSelectClass(category.key)}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? "border-[#0B172A] bg-[#0B172A] text-white shadow-xs"
+                      ? "border-[#0B172A] bg-[#0B172A] text-white shadow-sm"
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                   }`}
                 >

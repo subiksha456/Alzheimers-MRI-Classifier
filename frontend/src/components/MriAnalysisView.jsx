@@ -622,7 +622,7 @@ export default function MriAnalysisView({
                 </div>
 
                 {predictedPct !== null && (
-                  <div className="rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-left shadow-xs sm:text-right">
+                  <div className="rounded-xl border border-slate-200/90 bg-white px-4 py-3 text-left shadow-sm sm:text-right">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                       Estimated Match
                     </p>
